@@ -4,6 +4,8 @@ import { motion, AnimatePresence, useScroll, useSpring, useTransform, useInView,
 import { ArrowUpRight, ArrowRight, ChevronLeft, ChevronRight, Flame, Menu, X } from "lucide-react";
 import "./App.css";
 
+const BASE = import.meta.env.BASE_URL;
+
 const NAV = [
   ["legacy", "LEGACY"],
   ["timeline", "TIMELINE"],
@@ -19,10 +21,10 @@ const CARDS = [
 ];
 
 const IMAGES = [
-  { src: "/images/Jailer2.jpg", alt: "Jailer 2 cinematic still", label: "THE JAILER UNIVERSE", cls: "first-image" },
-  { src: "/images/rajini-portrait.jpg", alt: "Portrait of Rajinikanth as Muthuvel Pandian", label: "THE SUPERSTAR", cls: "second-image" },
-  { src: "/images/jailer-2-landscape.jpg", alt: "Landscape of Jailer 2", label: "THE JAILER UNIVERSE", cls: "third-image" },
-  // { src: "/images/jailer-2-portrait.jpg", alt: "Portrait of Rajinikanth as Muthuvel Pandian", label: "THE SUPERSTAR", cls: "fourth-image" },
+  { src: `${BASE}images/Jailer2.jpg`, alt: "Jailer 2 cinematic still", label: "THE JAILER UNIVERSE", cls: "first-image", pos: "12% center" },
+  { src: `${BASE}images/rajini-portrait.jpg`, alt: "Portrait of Rajinikanth as Muthuvel Pandian", label: "THE SUPERSTAR", cls: "second-image", pos: "center top" },
+  { src: `${BASE}images/jailer2-poster-portrait.jpg`, alt: "Jailer 2 poster: Muthuvel Pandian seated on a chair", label: "THE RETURN", cls: "", pos: "75% 55%" },
+  { src: `${BASE}images/jailer2-poster-square.jpg`, alt: "Jailer 2 poster: illustrated portrait on red background", label: "THE ICON", cls: "", pos: "center 25%" },
 ];
 
 
@@ -129,8 +131,8 @@ function App() {
     <main>
       <AnimatePresence>
         {!loaded && (
-          <motion.div className="preloader" exit={{ opacity: 0 }} transition={{ duration: 0.7 }}>
-            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }}>
+          <motion.div className="preloader" exit={{ opacity: 0 }} transition={{ duration: 0.6, delay: 0.3 }}>
+            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.08, transition: { duration: 0.3, delay: 0 } }} transition={{ duration: 0.8 }}>
               JAILER<span>2</span>
             </motion.div>
           </motion.div>
@@ -163,11 +165,8 @@ function App() {
         <div className="hero-shade" />
 
         <motion.div
-          className="hero-content"
+          className={`hero-content ${loaded ? "" : "pre"}`}
           style={{ y: heroY, opacity: heroOp }}
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 1.2 }}
         >
           <div className="hero-tag"><Flame size={17} /> THE LEGEND RETURNS</div>
 
@@ -207,7 +206,7 @@ function App() {
 
         <div className="legacy-content">
           <figure className="legacy-image">
-            <img src="/images/rajini-portrait.jpg" alt="Rajinikanth as Muthuvel Pandian" loading="lazy" />
+            <img src={`${BASE}images/rajini-portrait.jpg`} alt="Rajinikanth as Muthuvel Pandian" loading="lazy" />
             <figcaption>THALAIVAR</figcaption>
           </figure>
 
@@ -275,7 +274,7 @@ function App() {
               onClick={() => setLightbox(img)}
               aria-label={`Enlarge: ${img.alt}`}
             >
-              <img src={img.src} alt={img.alt} loading="lazy" />
+              <img src={img.src} alt={img.alt} loading="lazy" style={{ objectPosition: img.pos }} />
               <span>{img.label}</span>
             </button>
           ))}
